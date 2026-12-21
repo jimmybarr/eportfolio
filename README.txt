@@ -1,31 +1,19 @@
-Photon by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+MSc Computer Science ePortfolio
 
+This repository contains my ePortfolio for the MSc Computer Science programme at the University of Essex.
 
-A simple (gradient-heavy) single pager that revisits a style I messed with on two
-previous designs (Tessellate and Telephasic). Fully responsive, built on Sass,
-and, as usual, loaded with an assortment of pre-styled elements. Have fun! :)
+The website documents my academic progress, module content, practical projects and assignment evidence.
 
-Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
-you can use for pretty much whatever.
+Programme details
 
-(* = Not included)
+University: University of Essex
 
-Feedback, bug reports, and comments are not only welcome, but strongly encouraged :)
+Programme: MSc Computer Science
 
-AJ
-aj@lkn.io | @ajlkn
+Start date: July 2026
 
+Expected completion: July 2028
 
-Credits:
+Website
 
-	Demo Images:
-		Unsplash (unsplash.com)
-
-	Icons:
-		Font Awesome (fontawesome.io)
-
-	Other:
-		jQuery (jquery.com)
-		Responsive Tools (github.com/ajlkn/responsive-tools)
+Visit the ePortfolio: https://jimmybarr.github.io/eportfolio/
