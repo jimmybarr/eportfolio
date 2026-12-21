@@ -137,6 +137,74 @@
 		#footer .copyright { color: rgba(255,255,255,.72); }
 		#footer a { color: #c1d1df; }
 
+
+		#units .document-preview {
+			position: relative; margin-top: 1.1em; overflow: hidden;
+			border: 1px solid rgba(191, 219, 232, .34); border-radius: 9px;
+			background:
+				linear-gradient(112deg, rgba(119, 183, 183, .13), rgba(105, 126, 190, .16)),
+				rgba(17, 31, 46, .58);
+			box-shadow: 0 12px 30px rgba(8, 17, 29, .18), inset 0 1px 0 rgba(255,255,255,.16);
+			backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+		}
+		#units .document-preview::before {
+			content: ""; position: absolute; z-index: 0; pointer-events: none;
+			top: -45%; left: -55%; width: 32%; height: 190%;
+			transform: skewX(-22deg);
+			background: linear-gradient(90deg, transparent, rgba(235, 250, 255, .2), transparent);
+			animation: document-light-sweep 1.9s ease-out .35s 1 both;
+		}
+		@keyframes document-light-sweep {
+			0% { left: -55%; opacity: 0; }
+			18% { opacity: .8; }
+			100% { left: 130%; opacity: 0; }
+		}
+		#units .document-preview > summary {
+			position: relative; z-index: 1; display: flex; align-items: center; gap: 1em;
+			padding: 1em 3.25em 1em 1.1em; cursor: pointer; list-style: none;
+			color: #edf4f8; transition: background .2s ease;
+		}
+		#units .document-preview > summary::-webkit-details-marker { display: none; }
+		#units .document-preview > summary::marker { content: ""; }
+		#units .document-preview > summary:hover { background: rgba(255,255,255,.055); }
+		#units .document-preview > summary::after {
+			content: "+"; position: absolute; right: 1.2em; top: 50%;
+			transform: translateY(-50%); color: #c5d8e5; font-size: 1.45em; font-weight: 300;
+		}
+		#units .document-preview[open] > summary::after { content: "−"; }
+		#units .document-mark {
+			flex: 0 0 42px; display: inline-flex; align-items: center; justify-content: center;
+			height: 46px; border: 1px solid rgba(225, 241, 249, .32); border-radius: 6px;
+			background: linear-gradient(145deg, rgba(132, 190, 192, .42), rgba(103, 123, 183, .45));
+			color: #f5fbff; font-size: .68em; font-weight: 700; letter-spacing: .1em;
+		}
+		#units .document-summary { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .18em; }
+		#units .document-summary strong { color: #f2f7fa; font-size: .92em; font-weight: 600; }
+		#units .document-summary small { color: #c8d6e0; font-size: .76em; }
+		#units .document-hint { color: #d6e4ec; font-size: .75em; letter-spacing: .035em; white-space: nowrap; }
+		#units .document-preview-body {
+			position: relative; z-index: 1; padding: 0 1em 1em;
+			border-top: 1px solid rgba(223, 239, 247, .16);
+		}
+		#units .document-frame {
+			display: block; width: 100%; height: 440px; margin-top: 1em;
+			border: 1px solid rgba(220, 235, 243, .24); border-radius: 5px;
+			background: #e9eef2;
+		}
+		#units .document-actions {
+			display: flex; flex-wrap: wrap; align-items: center; gap: .65em 1.4em;
+			margin: .8em 0 .1em; color: #bdccd7; font-size: .78em;
+		}
+		#units .document-actions a {
+			color: #d9e9f2 !important; text-decoration: none;
+			border-bottom: 1px solid rgba(217,233,242,.42);
+			transition: color .2s ease, border-color .2s ease;
+		}
+		#units .document-actions a:hover { color: #fff !important; border-color: #fff; }
+		@media (prefers-reduced-motion: reduce) {
+			#units .document-preview::before { animation: none; }
+		}
+
 		@media screen and (max-width: 1050px) {
 			#portfolio-sidebar {
 				position: relative; top: auto; left: auto; bottom: auto; transform: none;
@@ -155,6 +223,10 @@
 			#header .programme-facts { display: grid; gap: .45em; }
 			#units .unit-section { padding: 1.6em 0 1.8em; }
 			#units .evidence-panel { padding: 1em; }
+			#units .document-preview > summary { gap: .7em; padding-left: .8em; }
+			#units .document-hint { display: none; }
+			#units .document-frame { height: 340px; }
+			#units .document-preview-body { padding: 0 .7em .8em; }
 		}
 	</style>
 </head>
@@ -187,7 +259,6 @@
 		</details>
 	</aside>
 
-	<!-- Original Photon page structure and section classes are retained below. -->
 	<div id="page-wrapper">
 		<section id="header">
 			<div class="inner">
@@ -227,83 +298,94 @@
 				<article class="unit-section" id="unit-01">
 					<p class="unit-label">Unit 01</p>
 					<h3>Introduction to Secure Software Development</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-02">
 					<p class="unit-label">Unit 02</p>
 					<h3>UML Modelling to Support Secure System Planning</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-03">
 					<p class="unit-label">Unit 03</p>
 					<h3>Programming Languages: History, Concepts &amp; Design</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-04">
 					<p class="unit-label">Unit 04</p>
 					<h3>Exploring Programming Language Concepts</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-05">
 					<p class="unit-label">Unit 05</p>
 					<h3>An Introduction to Testing</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-06">
 					<p class="unit-label">Unit 06</p>
 					<h3>Using Linters to Support Python Testing</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-07">
 					<p class="unit-label">Unit 07</p>
 					<h3>Introduction to Operating Systems</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-08">
 					<p class="unit-label">Unit 08</p>
 					<h3>Cryptography and Its Use in Operating Systems</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p><ul class="actions">
-    <ul class="actions">
-        <li>
-            <a href="assignments/secure-software-development/unit-08/unit-08-assignment.docx"
-               target="_blank"
-               class="button">
-                View Unit 8 Assignment
-            </a>
-        </li>
-    </ul>
-</div>
+					<div class="evidence-panel">
+						<h4>Selected work and evidence</h4>
+						<details class="document-preview">
+							<summary>
+								<span class="document-mark">PDF</span>
+								<span class="document-summary">
+									<strong>Unit 08 assignment</strong>
+									<small>Written work · PDF document</small>
+								</span>
+								<span class="document-hint">Select to preview</span>
+							</summary>
+							<div class="document-preview-body">
+								<iframe class="document-frame"
+									src="assignments/secure-software-development/unit-08/unit-08-assignment.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH"
+									title="Unit 08 assignment preview" loading="lazy"></iframe>
+								<div class="document-actions">
+									<a href="assignments/secure-software-development/unit-08/unit-08-assignment.pdf" target="_blank" rel="noopener">Open full PDF ↗</a>
+									<a href="assignments/secure-software-development/unit-08/unit-08-assignment.docx" target="_blank" rel="noopener">View Word document</a>
+								</div>
+							</div>
+						</details>
+					</div>
 				</article>
 
 				<article class="unit-section" id="unit-09">
 					<p class="unit-label">Unit 09</p>
 					<h3>Developing an API for a Distributed Environment</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-10">
 					<p class="unit-label">Unit 10</p>
 					<h3>From Distributed Computing to Microarchitectures</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-11">
 					<p class="unit-label">Unit 11</p>
 					<h3>Future Trends in Secure Software Development</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 
 				<article class="unit-section" id="unit-12">
 					<p class="unit-label">Unit 12</p>
 					<h3>Code Demonstrations &amp; Concluding our Study of Secure Software Development</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
 				</article>
 			</div>
 		</section>
