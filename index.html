@@ -8,8 +8,15 @@
 	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	<style>
 		:root {
-			--portfolio-sidebar-width: 292px;
+			--portfolio-sidebar-width: 300px;
+			--portfolio-sidebar-gap: 1.6rem;
 			--portfolio-gradient: linear-gradient(135deg, #202a36 0%, #40566b 100%);
+			--portfolio-sidebar-gradient:
+				radial-gradient(ellipse at 17% 18%, rgba(255,255,255,.15) 0%, transparent 43%),
+				radial-gradient(ellipse at 82% 72%, rgba(48,59,139,.16) 0%, transparent 48%),
+				linear-gradient(112deg, #79b8b4 0%, #6c9eb7 48%, #5268ad 100%);
+			--portfolio-sidebar-ink: #142b40;
+			--portfolio-sidebar-muted: #29465d;
 			--portfolio-accent: #b9cede;
 			--portfolio-text: #f3f6f9;
 			--portfolio-muted: #d3dce5;
@@ -20,47 +27,60 @@
 
 		/* Sidebar navigation */
 		#portfolio-sidebar {
-			position: fixed; z-index: 1000; top: 0; bottom: 0; left: 0;
-			width: var(--portfolio-sidebar-width); box-sizing: border-box;
-			padding: 2em 1.35em; overflow-y: auto;
-			background: var(--portfolio-gradient); color: #f7f9fb;
-			box-shadow: 4px 0 22px rgba(20, 29, 39, .14);
+			position: fixed; z-index: 1000; top: 50%; left: var(--portfolio-sidebar-gap);
+			transform: translateY(-50%);
+			width: var(--portfolio-sidebar-width); max-height: calc(100vh - 3.2rem);
+			box-sizing: border-box; padding: 2em 1.35em; overflow-y: auto;
+			background: var(--portfolio-sidebar-gradient); background-size: cover;
+			color: var(--portfolio-sidebar-ink);
+			border: 1px solid rgba(255,255,255,.52); border-radius: 20px;
+			box-shadow: 0 22px 55px rgba(12, 23, 39, .25), 0 4px 14px rgba(12, 23, 39, .12);
+			scrollbar-width: thin; scrollbar-color: rgba(20,43,64,.35) transparent;
 		}
-		#portfolio-sidebar .brand { padding: 0 .45em 1.45em; border-bottom: 1px solid rgba(255,255,255,.17); }
+		#portfolio-sidebar::before {
+			content: ""; display: block; height: 4px; margin: -1.05em .35em 1.25em;
+			border-radius: 999px;
+			background: linear-gradient(90deg, rgba(255,255,255,.78), rgba(255,255,255,.18));
+		}
+		#portfolio-sidebar .brand { padding: 0 .45em 1.45em; border-bottom: 1px solid rgba(20,43,64,.22); }
 		#portfolio-sidebar .brand-kicker,
 		#portfolio-sidebar .nav-kicker {
-			margin: 0 0 .65em; color: #c1d1df; font-size: .68em;
+			margin: 0 0 .65em; color: var(--portfolio-sidebar-muted); font-size: .68em;
 			font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
 		}
-		#portfolio-sidebar .brand h1 { margin: 0; color: #fff; font-size: 1.3em; line-height: 1.3; }
-		#portfolio-sidebar .brand p:last-child { margin: .55em 0 0; color: #e0e6ec; font-size: .85em; line-height: 1.55; }
+		#portfolio-sidebar .brand h1 { margin: 0; color: var(--portfolio-sidebar-ink); font-size: 1.3em; line-height: 1.3; }
+		#portfolio-sidebar .brand p:last-child { margin: .55em 0 0; color: var(--portfolio-sidebar-muted); font-size: .85em; line-height: 1.55; }
 		#portfolio-sidebar .nav-kicker { margin: 1.7em .45em .8em; }
-		#portfolio-sidebar details { border: 1px solid rgba(255,255,255,.17); border-radius: 5px; background: rgba(255,255,255,.045); }
+		#portfolio-sidebar details { border: 1px solid rgba(20,43,64,.24); border-radius: 5px; background: rgba(255,255,255,.17); }
 		#portfolio-sidebar summary {
-			position: relative; padding: 1em 2.4em 1em 1em; color: #fff;
+			position: relative; padding: 1em 2.4em 1em 1em; color: var(--portfolio-sidebar-ink);
 			font-size: .86em; font-weight: 700; line-height: 1.5; cursor: pointer; list-style: none;
 		}
 		#portfolio-sidebar summary::-webkit-details-marker { display: none; }
 		#portfolio-sidebar summary::marker { content: ""; }
 		#portfolio-sidebar summary::after {
 			content: "+"; position: absolute; top: 50%; right: 1em;
-			transform: translateY(-50%); color: var(--portfolio-accent); font-size: 1.5em; font-weight: 400;
+			transform: translateY(-50%); color: var(--portfolio-sidebar-muted); font-size: 1.5em; font-weight: 400;
 		}
 		#portfolio-sidebar details[open] summary::after { content: "−"; }
 		#portfolio-sidebar summary:hover,
-		#portfolio-sidebar summary:focus-visible { color: #dce8f1; outline: none; }
+		#portfolio-sidebar summary:focus-visible { color: #081d30; outline: none; }
 		#portfolio-sidebar .unit-nav { display: grid; gap: .15em; padding: 0 .55em .65em; }
 		#portfolio-sidebar .unit-nav a {
 			display: grid; grid-template-columns: 2.1em minmax(0,1fr); gap: .5em; align-items: start;
-			padding: .62em .55em; border-radius: 4px; color: #e1e7ed;
+			padding: .62em .55em; border-radius: 4px; color: #203b52;
 			font-size: .76em; line-height: 1.4; text-decoration: none;
 			transition: background .2s ease, color .2s ease;
 		}
 		#portfolio-sidebar .unit-nav a:hover,
-		#portfolio-sidebar .unit-nav a:focus-visible { background: rgba(255,255,255,.11); color: #fff; outline: none; }
-		#portfolio-sidebar .unit-no { color: var(--portfolio-accent); font-weight: 700; }
+		#portfolio-sidebar .unit-nav a:focus-visible { background: rgba(255,255,255,.34); color: #10273c; outline: none; }
+		#portfolio-sidebar .unit-no { color: #173b59; font-weight: 700; }
 
-		#page-wrapper { width: auto; min-height: 100vh; margin-left: var(--portfolio-sidebar-width); background: var(--portfolio-gradient); }
+		#page-wrapper {
+			width: auto; min-height: 100vh;
+			margin-left: calc(var(--portfolio-sidebar-width) + (2 * var(--portfolio-sidebar-gap)));
+			background: var(--portfolio-gradient);
+		}
 
 		#header {
 			min-height: 76vh; display: flex; align-items: center;
@@ -83,6 +103,7 @@
 		}
 		#header .button:hover { background: rgba(255,255,255,.12) !important; }
 
+		/* The content area uses the same restrained slate gradient as the sidebar. */
 		#overview.main.style1, #units.main.style2 {
 			background: transparent !important; background-image: none !important; color: #f3f6f9 !important;
 		}
@@ -117,7 +138,12 @@
 		#footer a { color: #c1d1df; }
 
 		@media screen and (max-width: 1050px) {
-			#portfolio-sidebar { position: relative; width: 100%; max-height: none; padding: 1.5em 1.4em; }
+			#portfolio-sidebar {
+				position: relative; top: auto; left: auto; bottom: auto; transform: none;
+				width: calc(100% - 2rem); max-height: none; margin: 1rem auto;
+				padding: 1.5em 1.4em; border-radius: 18px;
+			}
+			#portfolio-sidebar::before { margin-top: -.65em; }
 			#portfolio-sidebar .brand { padding-bottom: 1em; }
 			#portfolio-sidebar .nav-kicker { margin-top: 1.1em; }
 			#page-wrapper { margin-left: 0; }
@@ -133,11 +159,12 @@
 	</style>
 </head>
 <body class="is-preload">
+
 	<aside id="portfolio-sidebar" aria-label="ePortfolio navigation">
 		<div class="brand">
 			<p class="brand-kicker">ePortfolio</p>
 			<h1>James Barradas</h1>
-			<p>MSc Computer Science<br />University of Essex</p>
+			<p>MSc Computer Science Student<br />University of Essex</p>
 		</div>
 
 		<p class="nav-kicker">Module navigation</p>
@@ -160,12 +187,13 @@
 		</details>
 	</aside>
 
+	<!-- Original Photon page structure and section classes are retained below. -->
 	<div id="page-wrapper">
 		<section id="header">
 			<div class="inner">
 				<span class="icon solid major fa-cloud" aria-hidden="true"></span>
 				<h1><strong>James Barradas</strong></h1>
-				<p class="intro-copy">MSc Computer Science<br />University of Essex<br /><br />Secure Software Development</p>
+				<p class="intro-copy">MSc Computer Science Student<br />University of Essex<br /><br />Secure Software Development</p>
 				<div class="programme-facts">
 					<span><strong>Programme start:</strong> July 2026</span>
 					<span><strong>Expected completion:</strong> July 2028</span>
@@ -229,7 +257,7 @@
 				<article class="unit-section" id="unit-06">
 					<p class="unit-label">Unit 06</p>
 					<h3>Using Linters to Support Python Testing</h3>
-					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p><!-- Add public portfolio links for this unit here. --></div>
+					<div class="evidence-panel"><h4>Selected work and evidence</h4><p>No items published for this unit.</p></div>
 				</article>
 
 				<article class="unit-section" id="unit-07">
