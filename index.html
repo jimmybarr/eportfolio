@@ -159,6 +159,16 @@
 			18% { opacity: .8; }
 			100% { left: 130%; opacity: 0; }
 		}
+		/* Click feedback: same gradient as the header's page-load fade */
+		#units .document-preview::after {
+			content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+			background: linear-gradient(45deg, #4fa49a, #4361c2); opacity: 0;
+		}
+		#units .document-preview.is-clicked::after { animation: document-click-flash 1s ease; }
+		@keyframes document-click-flash {
+			from { opacity: 1; }
+			to { opacity: 0; }
+		}
 		#units .document-preview > summary {
 			position: relative; z-index: 1; display: flex; align-items: center; gap: 1em;
 			padding: 1em 3.25em 1em 1.1em; cursor: pointer; list-style: none;
@@ -203,7 +213,8 @@
 		}
 		#units .document-actions a:hover { color: #fff !important; border-color: #fff; }
 		@media (prefers-reduced-motion: reduce) {
-			#units .document-preview::before { animation: none; }
+			#units .document-preview::before,
+			#units .document-preview.is-clicked::after { animation: none; }
 		}
 
 		@media screen and (max-width: 1050px) {
@@ -574,5 +585,15 @@
 	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
+	<script>
+		// Replay the gradient flash each time a unit box is opened or closed.
+		document.querySelectorAll('#units .document-preview').forEach(function (box) {
+			box.querySelector('summary').addEventListener('click', function () {
+				box.classList.remove('is-clicked');
+				void box.offsetWidth; // restart the animation
+				box.classList.add('is-clicked');
+			});
+		});
+	</script>
 </body>
 </html>
